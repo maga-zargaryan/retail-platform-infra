@@ -30,26 +30,18 @@ resource "aws_ecr_lifecycle_policy" "this" {
   for_each = aws_ecr_repository.this
 
   repository = each.value.name
+  # Releases are OCI indexes whose image and SBOM/provenance manifests are stored
+  # untagged, so only tagged releases are counted; there is no untagged rule.
   policy = jsonencode({
     rules = [
       {
         rulePriority = 1
-        description  = "Remove untagged images (failed or superseded pushes)"
-        selection = {
-          tagStatus   = "untagged"
-          countType   = "sinceImagePushed"
-          countUnit   = "days"
-          countNumber = 1
-        }
-        action = { type = "expire" }
-      },
-      {
-        rulePriority = 2
         description  = "Keep the most recent releases"
         selection = {
-          tagStatus   = "any"
-          countType   = "imageCountMoreThan"
-          countNumber = var.images_to_keep
+          tagStatus      = "tagged"
+          tagPatternList = ["*"]
+          countType      = "imageCountMoreThan"
+          countNumber    = var.images_to_keep
         }
         action = { type = "expire" }
       },
