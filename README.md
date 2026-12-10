@@ -19,6 +19,15 @@ terraform/
 └── shared/            # state platform/shared, config terraform.tfvars
 ```
 
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [docs/network.md](docs/network.md) | Subnets, endpoints, flow logs, keys, certificates |
+| [docs/operations.md](docs/operations.md) | Stacks, deploy, destroy order, safe changes, common problems |
+
+Whole-project documentation: [retail-app/docs](https://github.com/maga-zargaryan/retail-app/tree/main/docs).
+
 ## Network
 
 ```text
